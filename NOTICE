@@ -1,0 +1,22 @@
+# NOTICE — Attribution and Licensing
+
+This project distributes and documents a patched Linux kernel sound driver for Apple
+Cirrus CS8409 codecs. It is a packaging/automation layer around existing GPL-2.0 work.
+
+## Upstream authors (copyright holders of the driver)
+- davidjo — original snd_hda_macbookpro CS8409 driver
+- oliveira11670 — fork (https://codeberg.org/oliveira11670/snd_hda_macbookpro)
+- leifliddy — installation scripts
+
+## License
+- Driver source, kernel diffs (patches/), and dkms.conf.example: GNU GPL-2.0
+  (see LICENSE).
+- Scripts, docs, and packaging added by this repository: GNU GPL-2.0.
+
+No upstream code is relicensed. All derivative kernel work remains GPL-2.0 as required.
+
+## Disclaimer
+Provided "as is", without warranty. Building out-of-tree kernel modules can affect
+system stability. Not affiliated with Apple Inc. or Cirrus Logic. "MacBook Pro" and
+"Apple" are trademarks of Apple Inc.; "Cirrus" of Cirrus Logic — used for
+identification only.

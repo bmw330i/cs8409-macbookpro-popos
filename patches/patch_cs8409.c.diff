@@ -1,0 +1,36 @@
+--- a/codecs/cirrus/cs8409.c.orig	2026-04-29 00:01:25.536232953 +0000
++++ b/codecs/cirrus/cs8409.c	2026-04-29 00:01:49.452347047 +0000
+@@ -1594,6 +1594,8 @@
+ 	}
+ }
+ 
++
++static int cs8409_apple(struct hda_codec *codec);
+ static int cs8409_probe(struct hda_codec *codec, const struct hda_device_id *id)
+ {
+ 	int err;
+@@ -1603,6 +1605,14 @@
+ 
+ 	snd_hda_pick_fixup(codec, cs8409_models, cs8409_fixup_tbl, cs8409_fixups);
+ 
++	// Apple Mac probe hook: if no fixup matched, try Apple-specific code
++	if (codec->fixup_id == HDA_FIXUP_ID_NOT_SET) {
++		printk("snd_hda_intel: cs8409 NOT FOUND trying APPLE\n");
++		cs8409_remove(codec);
++		return cs8409_apple(codec);
++	}
++
++
+ 	codec_dbg(codec, "Picked ID=%d, VID=%08x, DEV=%08x\n", codec->fixup_id,
+ 			 codec->bus->pci->subsystem_vendor,
+ 			 codec->bus->pci->subsystem_device);
+@@ -1642,6 +1652,9 @@
+ };
+ module_hda_codec_driver(cs8409_driver);
+ 
++
++#include "cirrus_apple.h"
++
+ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("Cirrus Logic HDA bridge");
+ MODULE_IMPORT_NS("SND_HDA_SCODEC_COMPONENT");

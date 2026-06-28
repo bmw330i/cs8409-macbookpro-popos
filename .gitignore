@@ -1,0 +1,9 @@
+build/
+*.tar.xz
+*.tar.bz2
+*.ko
+*.ko.zst
+*.o
+*.mod
+*.mod.c
+.tmp_versions/

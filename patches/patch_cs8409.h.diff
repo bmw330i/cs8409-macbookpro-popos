@@ -1,0 +1,89 @@
+--- a/codecs/cirrus/cs8409.h.orig	2026-04-12 20:48:06.000000000 +0000
++++ b/codecs/cirrus/cs8409.h	2026-04-29 00:10:36.236717518 +0000
+@@ -302,6 +302,23 @@
+ 	unsigned int coeff;
+ };
+ 
++
++#ifdef APPLE_CODECS
++struct unsol_item {
++	struct list_head list;
++	unsigned int idx;
++	unsigned int res;
++};
++struct hda_cvt_setup_apple {
++	hda_nid_t nid;
++	u8 stream_tag;
++	u8 channel_id;
++	u16 format_id;
++	unsigned char active;
++	unsigned char dirty;
++};
++#endif
++
+ struct sub_codec {
+ 	struct hda_codec *codec;
+ 	unsigned int addr;
+@@ -312,6 +329,9 @@
+ 
+ 	unsigned int hp_jack_in:1;
+ 	unsigned int mic_jack_in:1;
++#ifdef APPLE_CODECS
++	unsigned int linein_jack_in:1;
++#endif
+ 	unsigned int suspended:1;
+ 	unsigned int paged:1;
+ 	unsigned int last_page;
+@@ -346,6 +366,52 @@
+ 	unsigned int build_ctrl_done:1;
+ 	unsigned int speaker_muted:1;
+ 
++	/* Apple-specific fields */
++#ifdef APPLE_CODECS
++	unsigned int spdif_detect:1;
++	unsigned int spdif_present:1;
++	unsigned int sense_b:1;
++	hda_nid_t vendor_nid;
++	hda_nid_t beep_nid;
++	int block_unsol;
++	struct list_head unsol_list;
++	struct unsol_item unsol_items_prealloc[10];
++	int unsol_items_prealloc_used[10];
++	int intmike_nid;
++	int linein_nid;
++	int intmike_adc_nid;
++	int linein_amp_nid;
++	int reg9_intmike_dmic_mo;
++	int reg9_linein_dmic_mo;
++	int reg82_intmike_dmic_scl;
++	int reg82_linein_dmic_scl;
++	struct hda_cvt_setup_apple nid_0x02;
++	struct hda_cvt_setup_apple nid_0x03;
++	struct hda_cvt_setup_apple nid_0x0a;
++	struct hda_cvt_setup_apple nid_0x22;
++	struct hda_cvt_setup_apple nid_0x23;
++	struct hda_cvt_setup_apple nid_0x1a;
++	int jack_present;
++	int headset_type;
++	int have_mike;
++	int have_buttons;
++	int stream_channels;
++	int playing;
++	int capturing;
++	int headset_play_format_setup_needed;
++	int headset_capture_format_setup_needed;
++	int headset_presetup_done;
++	int use_data;
++	int headset_phase;
++	int headset_enable;
++	int play_init;
++	int capture_init;
++	int play_init_count;
++	int capture_init_count;
++	struct timespec64 last_play_time;
++	struct timespec64 first_play_time;
++#endif
++
+ 	/* verb exec op override */
+ 	int (*exec_verb)(struct hdac_device *dev, unsigned int cmd, unsigned int flags,
+ 			 unsigned int *res);
